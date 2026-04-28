@@ -204,9 +204,9 @@ check_pve_version() {
 check_skopeo() {
     if ! command -v skopeo &>/dev/null; then
         whiptail --title "Missing: skopeo" \
-            --msgbox "skopeo is required to download webtop images but was not found.\n\nInstall it with:\n  apt update && apt install -y skopeo" \
-            $W_HEIGHT $W_WIDTH
-        die "skopeo not installed"
+            --msgbox "skopeo is required to download webtop images from the registry but was not found on this host.\n\nInstall it on Proxmox VE with:\n  apt update && apt install -y skopeo\n\nThen re-run this script." \
+            $((W_HEIGHT + 2)) $W_WIDTH
+        die "skopeo not installed (run: apt update && apt install -y skopeo)"
     fi
 }
 
@@ -659,7 +659,6 @@ screen_select_template() {
                 --msgbox "No webtop templates found in:\n  ${tmpl_dir}\n\nYou will now choose a distro to download." \
                 $W_HEIGHT $W_WIDTH
 
-            check_skopeo
             screen_download_picker "$tmpl_dir" || die "cancelled at: Download picker"
             download_template "$dl_tag" "$tmpl_dir" || true
             continue
@@ -685,7 +684,6 @@ screen_select_template() {
             "${items[@]}" 3>&1 1>&2 2>&3) || die "cancelled at: Select Template"
 
         if [[ "$choice" == "DOWNLOAD" ]]; then
-            check_skopeo
             screen_download_picker "$tmpl_dir" || continue
             download_template "$dl_tag" "$tmpl_dir" || true
             continue
@@ -916,6 +914,7 @@ EOF
 
 main() {
     check_pve_version
+    check_skopeo
     screen_select_tmpl_storage
     screen_select_template   # sets ct_image, ct_ostype (needed for GPU GIDs)
     screen_ct_id
