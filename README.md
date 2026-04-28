@@ -53,7 +53,7 @@ Only KDE-flavored webtop images are offered by this script. The most performant 
 |----------|---------|
 | CPU Cores | 2 |
 | RAM | 2 GB |
-| Storage | *(depends on chosen flavor)* |
+| Storage | 8 GB |
 
 You can adjust any LXC property after installation via the Proxmox UI or `pct` command.
 
@@ -83,7 +83,7 @@ pct enter XXX
 su - abc
 ```
 
-The Webtop desktop environment will be accessible via your browser at the container's IP on the configured port (default: `3000` for HTTP, `3001` for HTTPS).
+The Webtop desktop environment is accessible via your browser at `https://<container-ip>:3001`. Only HTTPS on port `3001` is supported — plain HTTP on `3000` does not work.
 
 ---
 
